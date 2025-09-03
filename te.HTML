@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>حساباتي | تصميم زجاجي</title>
+  <meta name="description" content="صفحة روابط حساباتي بتصميم زجاجي عصري" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg-1: 255 255 255;
+      --bg-2: 240 247 255;
+      --text: 20 24 37;
+      --muted: 88 98 118;
+      --accent: 59 130 246;
+      --accent-2: 168 85 247;
+      --glass: 255 255 255 / .14;
+      --border: 255 255 255 / .25;
+      --shadow: 3 8 38 / .25;
+    }
+    @media (prefers-color-scheme: dark){
+      :root{
+        --bg-1: 5 7 20;
+        --bg-2: 10 12 30;
+        --text: 245 247 255;
+        --muted: 165 175 195;
+        --glass: 255 255 255 / .08;
+        --border: 255 255 255 / .15;
+        --shadow: 0 0 0 / .5;
+      }
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:'Cairo', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: rgb(var(--text));
+      background:
+        radial-gradient(1200px 600px at 85% -10%, rgba(59,130,246,.25), transparent 60%),
+        radial-gradient(900px 600px at -10% 20%, rgba(168,85,247,.25), transparent 60%),
+        linear-gradient(180deg, rgb(var(--bg-2)) 0%, rgb(var(--bg-1)) 100%);
+      min-height:100dvh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:32px 16px;
+    }
+    .shell{
+      width:100%;
+      max-width:920px;
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 20px;
+    }
+    @media (max-width: 820px){
+      .shell{grid-template-columns:1fr}
+    }
+    .glass{
+      background: rgba(var(--glass));
+      border: 1px solid rgba(var(--border));
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(var(--shadow));
+      backdrop-filter: blur(14px) saturate(120%);
+      -webkit-backdrop-filter: blur(14px) saturate(120%);
+    }
+    .profile{
+      padding: 26px;
+      display:flex;
+      gap: 18px;
+      align-items:center;
+    }
+    .avatar{
+      width:84px;height:84px;border-radius:24px;overflow:hidden;flex:0 0 auto;
+      border:1px solid rgba(var(--border));
+    }
+    .avatar img{width:100%;height:100%;object-fit:cover}
+    .name{font-weight:800;font-size:1.5rem;line-height:1.1;margin:0}
+    .bio{margin:.35rem 0 0;color: rgb(var(--muted));font-weight:400}
+
+    .card{padding:22px}
+    .card h2{margin:0 0 14px;font-size:1.1rem}
+
+    .links{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    @media (max-width:560px){.links{grid-template-columns:1fr}}
+
+    .btn{
+      display:flex;align-items:center;gap:10px;
+      width:100%;
+      padding:14px 16px;
+      border-radius:16px;
+      background: rgba(var(--glass));
+      border:1px solid rgba(var(--border));
+      text-decoration:none;color:inherit;font-weight:600;
+      transition: transform .12s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .btn:hover{transform: translateY(-2px)}
+    .btn:focus-visible{outline: none; box-shadow: 0 0 0 4px rgba(var(--accent) / .25)}
+    .btn .tag{margin-right:auto;opacity:.8;font-weight:500}
+    .btn svg{width:22px;height:22px;flex:0 0 auto}
+
+    .username{
+      display:flex;gap:10px;align-items:center;justify-content:space-between;
+      padding:12px 14px;border-radius:14px;
+      background: rgba(var(--glass));
+      border:1px solid rgba(var(--border));
+      margin-top:10px;
+      font-weight:600;
+    }
+    .copy{cursor:pointer;border:0;background:transparent;font-weight:700}
+
+    .footer{margin-top:14px;color:rgb(var(--muted));font-size:.9rem}
+
+    .right{
+      display:flex;flex-direction:column;gap:20px
+    }
+
+    .toggle{
+      position:fixed;left:16px;top:16px;z-index:10
+    }
+    .toggle button{
+      border:1px solid rgba(var(--border));
+      background: rgba(var(--glass));
+      border-radius:14px;padding:10px 14px;font-weight:700;cursor:pointer
+    }
+
+    .toast{position:fixed;inset-inline:0;bottom:18px;display:flex;justify-content:center;pointer-events:none}
+    .toast span{pointer-events:auto;padding:10px 14px;border-radius:12px;background:rgba(0 0 0 / .7);color:white;font-weight:700}
+  </style>
+</head>
+<body>
+  <div class="toggle">
+    <button id="themeToggle" aria-label="تبديل الوضع">🌗 تبديل الثيم</button>
+  </div>
+
+  <!-- صورة أورورا سولو -->
+  <div class="card glass profile">
+    <div class="avatar">
+      <img src="https://preview.redd.it/who-wins-in-a-pure-1v1-fight-uruma-with-no-techniques-that-v0-2h85ev2q67pd1.jpg?width=593&format=pjpg&auto=webp&s=ca7712a3677b27711fad9adbefe76863e93575a6" alt="أورورا سولو">
+    </div>
+    <div>
+      <h1 class="name">GN</h1>
+      
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>روابط حساباتي</h2>
+    <div class="links">
+      <a class="btn" href="https://t.me/mohmmed_mazin" target="_blank" rel="noopener">تيليجرام <span class="tag">@mohmmed_mazin</span></a>
+      <a class="btn" href="https://www.instagram.com/lehmddx" target="_blank" rel="noopener">إنستغرام <span class="tag">@lehmddx</span></a>
+      <a class="btn" href="https://twitter.com/GN8114" target="_blank" rel="noopener">تويتر <span class="tag">@GN8114</span></a>
+      <a class="btn" href="https://www.snapchat.com/add/gn.015" target="_blank" rel="noopener">سناب شات <span class="tag">@gn.015</span></a>
+      <a class="btn" href="https://www.tiktok.com/@kjbjiib" target="_blank" rel="noopener">تيك توك <span class="tag">@kjbjiib</span></a>
+    </div>
+
+    <div class="username">
+      <span id="mainUser">@mohmmed_mazin</span>
+      <button class="copy" id="copyBtn" title="نسخ">📋 نسخ</button>
+    </div>
+
+    
+  </div>
+
+  <aside class="right">
+    <section class="glass card">
+      <ul style="margin:0;padding-inline-start:18px;line-height:1.9">
+        <li>شلون الموقع</li>
+        <li>وتواصل وياي يا حلو</li>
+      </ul>
+    </section>
+  </aside>
+
+  <div class="toast" id="toast" hidden><span>تم النسخ ✅</span></div>
+
+  <script>
+    const copyBtn = document.getElementById('copyBtn');
+    const mainUser = document.getElementById('mainUser');
+    const toast = document.getElementById('toast');
+
+    copyBtn?.addEventListener('click', async () => {
+      try{
+        await navigator.clipboard.writeText(mainUser.textContent.trim());
+        toast.hidden = false;
+        setTimeout(()=> toast.hidden = true, 1600);
+      }catch(err){
+        alert('المتصفح منع النسخ، انسخها يدويًا: ' + mainUser.textContent.trim());
+      }
+    });
+
+    const btnToggle = document.getElementById('themeToggle');
+    btnToggle?.addEventListener('click', () => {
+      const dark = document.documentElement.classList.toggle('dark');
+      if(dark){
+        document.documentElement.style.setProperty('--bg-1', '5 7 20');
+        document.documentElement.style.setProperty('--bg-2', '10 12 30');
+        document.documentElement.style.setProperty('--text', '245 247 255');
+        document.documentElement.style.setProperty('--muted', '165 175 195');
+        document.documentElement.style.setProperty('--glass', '255 255 255 / .08');
+        document.documentElement.style.setProperty('--border', '255 255 255 / .15');
+        document.documentElement.style.setProperty('--shadow', '0 0 0 / .5');
+      }else{
+        document.documentElement.style.setProperty('--bg-1', '255 255 255');
+        document.documentElement.style.setProperty('--bg-2', '240 247 255');
+        document.documentElement.style.setProperty('--text', '20 24 37');
+        document.documentElement.style.setProperty('--muted', '88 98 118');
+        document.documentElement.style.setProperty('--glass', '255 255 255 / .14');
+        document.documentElement.style.setProperty('--border', '255 255 255 / .25');
+        document.documentElement.style.setProperty('--shadow', '3 8 38 / .25');
+      }
+    });
+  </script>
+</body>
+</html>
